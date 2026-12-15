@@ -1,0 +1,20 @@
+
+{
+  "expo": {
+    "name": "WADII",
+    "slug": "wadii",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "description": "A Zimbabwean-inspired communication platform",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.makuyanajustice18gif.wadii"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
