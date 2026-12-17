@@ -6,159 +6,104 @@ import {
   StyleSheet,
   TouchableOpacity,
   SafeAreaView,
+  TextInput,
+  ScrollView,
 } from "react-native";
 
 export default function App() {
   const [language, setLanguage] = useState("English");
-  const [started, setStarted] = useState(false);
+  const [screen, setScreen] = useState("welcome");
+
+  const words = {
+    English: ["How are you?", "Choose your language", "Get Started", "Welcome to WADII", "Connect with your people.", "Create Account", "Log In", "Back", "Your name", "Email address", "Password", "Account services will be connected in the next development stage."],
+    Shona: ["Makadii?", "Sarudza mutauro", "Tanga", "Titambire kuWADII", "Batana nevanhu vako.", "Gadzira Account", "Pinda", "Dzoka", "Zita rako", "Email", "Password", "Masevhisi eaccount achabatanidzwa muchikamu chinotevera."],
+    Ndebele: ["Unjani?", "Khetha ulimi", "Qalisa", "Siyakwamukela kuWADII", "Hlala uxhumene labantu bakho.", "Vula i-Akhawunti", "Ngena", "Buyela emuva", "Ibizo lakho", "Email", "Iphasiwedi", "Amasevisi e-akhawunti azaxhunywa esigabeni esilandelayo."]
+  };
+
+  const w = words[language];
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
+      <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.logo}>WADII</Text>
         <Text style={styles.tagline}>Your people. Your conversations.</Text>
-      </View>
 
-      <View style={styles.content}>
-        <Text style={styles.greeting}>Mhoro! 👋</Text>
-        <Text style={styles.title}>
-          {started ? "Welcome to WADII!" : "How are you?"}
-        </Text>
-        <Text style={styles.description}>
-          Connect with friends and family through messages,
-          voice calls and video calls.
-        </Text>
+        {screen === "welcome" ? (
+          <>
+            <Text style={styles.greeting}>Mhoro! 👋</Text>
+            <Text style={styles.title}>{w[0]}</Text>
+            <Text style={styles.label}>{w[1]}</Text>
 
-        <Text style={styles.languageTitle}>Choose your language</Text>
+            <View style={styles.languages}>
+              {["English", "Shona", "Ndebele"].map(item => (
+                <TouchableOpacity
+                  key={item}
+                  style={[styles.language, language === item && styles.selected]}
+                  onPress={() => setLanguage(item)}
+                >
+                  <Text style={[styles.languageText, language === item && styles.selectedText]}>{item}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
 
-        <View style={styles.languages}>
-          {["English", "Shona", "Ndebele"].map((item) => (
-            <TouchableOpacity
-              key={item}
-              style={[
-                styles.languageButton,
-                language === item && styles.selectedLanguage,
-              ]}
-              onPress={() => setLanguage(item)}
-            >
-              <Text
-                style={[
-                  styles.languageText,
-                  language === item && styles.selectedText,
-                ]}
-              >
-                {item}
-              </Text>
+            <TouchableOpacity style={styles.primary} onPress={() => setScreen("account")}>
+              <Text style={styles.primaryText}>{w[2]}</Text>
             </TouchableOpacity>
-          ))}
-        </View>
+          </>
+        ) : screen === "account" ? (
+          <>
+            <Text style={styles.title}>{w[3]}</Text>
+            <Text style={styles.description}>{w[4]}</Text>
+            <TouchableOpacity style={styles.primary} onPress={() => setScreen("register")}>
+              <Text style={styles.primaryText}>{w[5]}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.secondary} onPress={() => setScreen("login")}>
+              <Text style={styles.secondaryText}>{w[6]}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => setScreen("welcome")} style={styles.back}>
+              <Text style={styles.backText}>← {w[7]}</Text>
+            </TouchableOpacity>
+          </>
+        ) : (
+          <>
+            <Text style={styles.title}>{screen === "register" ? w[5] : w[6]}</Text>
+            {screen === "register" && <TextInput style={styles.input} placeholder={w[8]} />}
+            <TextInput style={styles.input} placeholder={w[9]} keyboardType="email-address" autoCapitalize="none" />
+            <TextInput style={styles.input} placeholder={w[10]} secureTextEntry />
+            <Text style={styles.description}>{w[11]}</Text>
+            <TouchableOpacity onPress={() => setScreen("account")} style={styles.back}>
+              <Text style={styles.backText}>← {w[7]}</Text>
+            </TouchableOpacity>
+          </>
+        )}
 
-        <TouchableOpacity
-          style={styles.startButton}
-          onPress={() => setStarted(true)}
-        >
-          <Text style={styles.startText}>Get Started</Text>
-        </TouchableOpacity>
-
-        <Text style={styles.footer}>
-          Made with pride in Zimbabwe 🇿🇼
-        </Text>
-      </View>
+        <Text style={styles.footer}>Made with pride in Zimbabwe 🇿🇼</Text>
+      </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#F7F8FC",
-  },
-  header: {
-    backgroundColor: "#073B35",
-    paddingTop: 65,
-    paddingBottom: 55,
-    alignItems: "center",
-    borderBottomLeftRadius: 35,
-    borderBottomRightRadius: 35,
-  },
-  logo: {
-    color: "#FFFFFF",
-    fontSize: 42,
-    fontWeight: "900",
-    letterSpacing: 5,
-  },
-  tagline: {
-    color: "#D8E8DF",
-    fontSize: 14,
-    marginTop: 10,
-  },
-  content: {
-    flex: 1,
-    alignItems: "center",
-    padding: 25,
-    paddingTop: 45,
-  },
-  greeting: {
-    fontSize: 25,
-    marginBottom: 12,
-  },
-  title: {
-    fontSize: 30,
-    fontWeight: "bold",
-    color: "#073B35",
-    textAlign: "center",
-  },
-  description: {
-    fontSize: 15,
-    color: "#68736F",
-    textAlign: "center",
-    lineHeight: 24,
-    marginTop: 15,
-    marginBottom: 35,
-  },
-  languageTitle: {
-    fontSize: 16,
-    fontWeight: "bold",
-    color: "#073B35",
-    marginBottom: 15,
-  },
-  languages: {
-    flexDirection: "row",
-    gap: 10,
-  },
-  languageButton: {
-    borderWidth: 1,
-    borderColor: "#073B35",
-    borderRadius: 20,
-    paddingVertical: 11,
-    paddingHorizontal: 15,
-  },
-  selectedLanguage: {
-    backgroundColor: "#073B35",
-  },
-  languageText: {
-    color: "#073B35",
-    fontWeight: "600",
-  },
-  selectedText: {
-    color: "#FFFFFF",
-  },
-  startButton: {
-    backgroundColor: "#D6A72C",
-    paddingVertical: 16,
-    borderRadius: 30,
-    width: "100%",
-    alignItems: "center",
-    marginTop: 40,
-  },
-  startText: {
-    color: "#073B35",
-    fontSize: 17,
-    fontWeight: "bold",
-  },
-  footer: {
-    color: "#68736F",
-    marginTop: 35,
-    fontSize: 13,
-  },
+  container: { flex: 1, backgroundColor: "#F7F8FC" },
+  content: { flexGrow: 1, justifyContent: "center", alignItems: "center", padding: 25 },
+  logo: { color: "#073B35", fontSize: 42, fontWeight: "900", letterSpacing: 5 },
+  tagline: { color: "#68736F", marginTop: 8, marginBottom: 45 },
+  greeting: { fontSize: 25, marginBottom: 12 },
+  title: { color: "#073B35", fontSize: 28, fontWeight: "bold", textAlign: "center", marginBottom: 20 },
+  label: { color: "#073B35", fontSize: 16, fontWeight: "bold", marginBottom: 15 },
+  languages: { flexDirection: "row", gap: 8 },
+  language: { borderWidth: 1, borderColor: "#073B35", borderRadius: 20, padding: 11 },
+  selected: { backgroundColor: "#073B35" },
+  languageText: { color: "#073B35", fontWeight: "600" },
+  selectedText: { color: "#FFFFFF" },
+  primary: { backgroundColor: "#D6A72C", padding: 17, borderRadius: 30, width: "100%", alignItems: "center", marginTop: 30 },
+  primaryText: { color: "#073B35", fontWeight: "bold", fontSize: 17 },
+  secondary: { borderWidth: 2, borderColor: "#073B35", padding: 15, borderRadius: 30, width: "100%", alignItems: "center", marginTop: 15 },
+  secondaryText: { color: "#073B35", fontWeight: "bold", fontSize: 17 },
+  description: { color: "#68736F", textAlign: "center", marginVertical: 15, lineHeight: 22 },
+  input: { width: "100%", backgroundColor: "#FFFFFF", borderWidth: 1, borderColor: "#D7DED9", borderRadius: 12, padding: 15, fontSize: 16, marginTop: 15 },
+  back: { padding: 18, marginTop: 10 },
+  backText: { color: "#073B35", fontWeight: "bold" },
+  footer: { color: "#68736F", marginTop: 40, fontSize: 13 }
 });
+    
