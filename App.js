@@ -504,6 +504,7 @@ export default function App() {
 </View>
 
           <FlatList
+keyboardShouldPersistTaps="handled"
             style={{ flex: 1 }}
             contentContainerStyle={{ padding: 14 }}
             data={messages}
