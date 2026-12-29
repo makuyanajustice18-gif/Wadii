@@ -675,9 +675,17 @@ headerText: {
     borderTopWidth: 1, borderColor: "#E1E7E3"
   },
   composerInput: {
-    flex: 1, maxHeight: 110, backgroundColor: "#F7F8FC",
-    borderRadius: 20, padding: 12, fontSize: 16
-  },
+  flex: 1,
+  minWidth: 0,
+  minHeight: 44,
+  maxHeight: 110,
+  backgroundColor: "#F7F8FC",
+  borderRadius: 20,
+  paddingHorizontal: 12,
+  paddingVertical: 10,
+  fontSize: 16,
+  textAlignVertical: "top"
+},
   send: {
     backgroundColor: "#D6A72C", borderRadius: 20,
     paddingHorizontal: 17, paddingVertical: 13, marginLeft: 8
