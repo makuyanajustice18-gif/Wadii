@@ -481,25 +481,27 @@ export default function App() {
           behavior={Platform.OS === "ios" ? "padding" : "height"}
         >
           <View style={styles.header}>
-            <TouchableOpacity
-              onPress={() => {
-                setScreen("home");
-                setMessages([]);
-              }}
-            >
-              <Text style={styles.secondaryText}>‹ People</Text>
-            </TouchableOpacity>
+  <View style={styles.headerRow}>
+    <TouchableOpacity
+      style={styles.backButton}
+      onPress={() => {
+        setScreen("home");
+        setMessages([]);
+      }}
+    >
+      <Text style={styles.secondaryText}>‹ People</Text>
+    </TouchableOpacity>
 
-            <Text style={styles.chatTitle}>
-              {isGroupChat
-                ? groupTitle
-                : partner?.full_name || "WADII chat"}
-            </Text>
-
-            <Text style={styles.userHint}>
-              {isGroupChat ? "Group conversation" : "Private conversation"}
-            </Text>
-          </View>
+    <View style={styles.headerText}>
+      <Text numberOfLines={2} style={styles.chatTitle}>
+        {isGroupChat ? groupTitle : partner?.full_name || "WADII chat"}
+      </Text>
+      <Text style={styles.userHint}>
+        {isGroupChat ? "Group conversation" : "Private conversation"}
+      </Text>
+    </View>
+  </View>
+</View>
 
           <FlatList
             style={{ flex: 1 }}
