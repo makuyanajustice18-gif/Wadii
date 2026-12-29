@@ -626,13 +626,32 @@ const styles = StyleSheet.create({
   checkMark: { color: "#073B35", fontWeight: "bold", fontSize: 22 },
   chat: { flex: 1 },
   header: {
-    backgroundColor: "#FFFFFF", padding: 16,
-    borderBottomWidth: 1, borderColor: "#E1E7E3"
-  },
+  backgroundColor: "#FFFFFF",
+  paddingHorizontal: 14,
+  paddingVertical: 12,
+  borderBottomWidth: 1,
+  borderColor: "#E1E7E3"
+},
+  headerRow: {
+  flexDirection: "row",
+  alignItems: "center",
+  width: "100%"
+},
+backButton: {
+  paddingVertical: 8,
+  paddingRight: 12,
+  flexShrink: 0
+},
+headerText: {
+  flex: 1,
+  minWidth: 0
+},
   chatTitle: {
-    color: "#073B35", fontSize: 20,
-    fontWeight: "bold", marginTop: 8
-  },
+  color: "#073B35",
+  fontSize: 18,
+  fontWeight: "bold",
+  flexShrink: 1
+},
   bubble: {
     maxWidth: "82%", padding: 12,
     borderRadius: 15, marginVertical: 5
