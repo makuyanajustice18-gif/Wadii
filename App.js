@@ -478,7 +478,7 @@ export default function App() {
       ) : (
         <KeyboardAvoidingView
           style={styles.chat}
-          behavior={Platform.OS === "ios" ? "padding" : undefined}
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
         >
           <View style={styles.header}>
             <TouchableOpacity
