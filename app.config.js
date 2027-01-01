@@ -12,7 +12,6 @@ export default {
   package: "com.makuyanajustice18gif.wadii",
   softwareKeyboardLayoutMode: "resize"
 },
-  },
   ios: {
     bundleIdentifier: "com.makuyanajustice18gif.wadii"
   },
