@@ -8,6 +8,10 @@ export default {
   newArchEnabled: true,
   sdkVersion: "54.0.0",
   platforms: ["ios", "android", "web"],
+plugins: [
+  "@livekit/react-native-expo-plugin",
+  "@config-plugins/react-native-webrtc"
+],
   android: {
   package: "com.makuyanajustice18gif.wadii",
   softwareKeyboardLayoutMode: "resize"
