@@ -9,7 +9,9 @@ export default {
   sdkVersion: "54.0.0",
   platforms: ["ios", "android", "web"],
   android: {
-    package: "com.makuyanajustice18gif.wadii"
+  package: "com.makuyanajustice18gif.wadii",
+  softwareKeyboardLayoutMode: "resize"
+},
   },
   ios: {
     bundleIdentifier: "com.makuyanajustice18gif.wadii"
