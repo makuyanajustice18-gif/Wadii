@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
+import { registerGlobals } from "@livekit/react-native";
 import {
   View, Text, StyleSheet, TouchableOpacity, SafeAreaView,
   TextInput, ScrollView, FlatList, ActivityIndicator, Alert,
   KeyboardAvoidingView, Platform
 } from "react-native";
 import { supabase } from "./supabase";
-
+registerGlobals();
 export default function App() {
   const [screen, setScreen] = useState("welcome");
   const [name, setName] = useState("");
