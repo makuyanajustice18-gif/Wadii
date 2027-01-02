@@ -326,6 +326,76 @@ export default function App() {
   }, [callSession?.id, callSession?.status]);
 
   async function sendMessage() {
+      async function startVoiceRecording() {
+    if (!currentUser || !conversationId || recording || audioUploading) return;
+
+    try {
+      await setAudioModeAsync({
+        playsInSilentMode: true,
+        allowsRecording: true,
+      });
+
+      await audioRecorder.prepareToRecordAsync();
+      audioRecorder.record();
+      setRecording(true);
+    } catch (error) {
+      Alert.alert("Recording failed", error.message);
+    }
+  }
+
+  async function stopAndSendVoiceNote() {
+    if (!recording || audioUploading) return;
+
+    setAudioUploading(true);
+
+    try {
+      await audioRecorder.stop();
+      setRecording(false);
+
+      const uri = audioRecorder.uri;
+      if (!uri) throw new Error("Recording file was not created.");
+
+      const response = await fetch(uri);
+      const audioBlob = await response.blob();
+
+      const path = `${conversationId}/${currentUser.id}/${Date.now()}.m4a`;
+
+      const { error: uploadError } = await supabase.storage
+        .from("wadii-voice-notes")
+        .upload(path, audioBlob, {
+          contentType: "audio/mp4",
+          upsert: false,
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { error: messageError } = await supabase.from("messages").insert({
+        conversation_id: conversationId,
+        sender_id: currentUser.id,
+        body: "",
+        message_type: "audio",
+        audio_path: path,
+        audio_duration: Math.max(1, Math.round(recorderState.durationMillis / 1000)),
+      });
+
+      if (messageError) {
+        await supabase.storage.from("wadii-voice-notes").remove([path]);
+        throw messageError;
+      }
+
+      await setAudioModeAsync({
+        playsInSilentMode: true,
+        allowsRecording: false,
+      });
+
+      Alert.alert("WADII", "Voice message sent!");
+    } catch (error) {
+      Alert.alert("Voice message failed", error.message);
+    } finally {
+      setRecording(false);
+      setAudioUploading(false);
+    }
+  }
     const body = messageText.trim();
     if (!body || !currentUser || !conversationId || sending) return;
     setSending(true);
