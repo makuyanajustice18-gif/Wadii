@@ -325,8 +325,23 @@ export default function App() {
     return () => { cancelled = true; };
   }, [callSession?.id, callSession?.status]);
 
-  async function sendMessage() {
-      async function startVoiceRecording() {
+    async function sendMessage() {
+    const body = messageText.trim();
+    if (!body || !currentUser || !conversationId || sending) return;
+
+    setSending(true);
+    const { error } = await supabase.from("messages").insert({
+      conversation_id: conversationId,
+      sender_id: currentUser.id,
+      body
+    });
+
+    setSending(false);
+    if (error) return Alert.alert("Message failed", error.message);
+    setMessageText("");
+  }
+
+  async function startVoiceRecording() {
     if (!currentUser || !conversationId || recording || audioUploading) return;
 
     try {
@@ -395,17 +410,9 @@ export default function App() {
       setRecording(false);
       setAudioUploading(false);
     }
-  }
-    const body = messageText.trim();
-    if (!body || !currentUser || !conversationId || sending) return;
-    setSending(true);
-    const { error } = await supabase.from("messages").insert({
-      conversation_id: conversationId, sender_id: currentUser.id, body
-    });
-    setSending(false);
-    if (error) return Alert.alert("Message failed", error.message);
-    setMessageText("");
-  }
+  } 
+
+ 
 
   async function logout() {
     await supabase.auth.signOut();
