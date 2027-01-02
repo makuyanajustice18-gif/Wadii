@@ -603,7 +603,13 @@ export default function App() {
               return (
                 <View style={[styles.bubble, mine ? styles.mine : styles.theirs]}>
                   {!mine && isGroupChat && <Text style={styles.senderName}>{users.find(u => u.id === item.sender_id)?.full_name || "Member"}</Text>}
-                  <Text style={{ color: "#24332E", fontSize: 16 }}>{item.body}</Text>
+                  {item.message_type === "audio" ? (
+  <Text style={{ color: "#073B35", fontWeight: "bold", fontSize: 15 }}>
+    ▶ Voice message ({item.audio_duration || 0}s)
+  </Text>
+) : (
+  <Text style={{ color: "#24332E", fontSize: 16 }}>{item.body}</Text>
+)}
                   <Text style={styles.time}>{new Date(item.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</Text>
                 </View>
               );
