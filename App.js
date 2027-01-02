@@ -646,8 +646,12 @@ async function toggleVoicePlayback(item) {
                   {!mine && isGroupChat && <Text style={styles.senderName}>{users.find(u => u.id === item.sender_id)?.full_name || "Member"}</Text>}
                   {item.message_type === "audio" ? (
   <Text style={{ color: "#073B35", fontWeight: "bold", fontSize: 15 }}>
-    ▶ Voice message ({item.audio_duration || 0}s)
-  </Text>
+    {item.message_type === "audio" ? (
+  <TouchableOpacity onPress={() => toggleVoicePlayback(item)}>
+    <Text style={{ color: "#073B35", fontWeight: "bold", fontSize: 15 }}>
+      {playingMessageId === item.id ? "Ⅱ Pause voice message" : "▶ Play voice message"} ({item.audio_duration || 0}s)
+    </Text>
+  </TouchableOpacity>
 ) : (
   <Text style={{ color: "#24332E", fontSize: 16 }}>{item.body}</Text>
 )}
