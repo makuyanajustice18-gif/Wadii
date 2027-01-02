@@ -72,6 +72,9 @@ export default function App() {
 
   const [recording, setRecording] = useState(false);
   const [audioUploading, setAudioUploading] = useState(false);
+  const [playingMessageId, setPlayingMessageId] = useState(null);
+const audioPlayerRef = useRef(null);
+const audioPlayerMessageRef = useRef(null);
     useEffect(() => {
     async function prepareAudio() {
       const permission = await AudioModule.requestRecordingPermissionsAsync();
