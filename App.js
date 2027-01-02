@@ -9,6 +9,14 @@ import {
   isTrackReference, registerGlobals
 } from "@livekit/react-native";
 import { Track } from "livekit-client";
+import {
+  AudioModule,
+  RecordingPresets,
+  createAudioPlayer,
+  setAudioModeAsync,
+  useAudioRecorder,
+  useAudioRecorderState,
+} from "expo-audio";
 import { supabase } from "./supabase";
 
 registerGlobals();
@@ -59,6 +67,11 @@ function CallRoomView({ video, onEnd }) {
 }
 
 export default function App() {
+    const audioRecorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
+  const recorderState = useAudioRecorderState(audioRecorder);
+
+  const [recording, setRecording] = useState(false);
+  const [audioUploading, setAudioUploading] = useState(false);
   const [screen, setScreen] = useState("welcome");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
