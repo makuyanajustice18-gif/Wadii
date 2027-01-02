@@ -710,5 +710,40 @@ const styles = StyleSheet.create({
   time: { color: "#68736F", fontSize: 10, textAlign: "right", marginTop: 5 },
   composer: { flexDirection: "row", alignItems: "flex-end", padding: 10, backgroundColor: "#FFFFFF", borderTopWidth: 1, borderColor: "#E1E7E3" },
   composerInput: { flex: 1, minWidth: 0, minHeight: 44, maxHeight: 110, backgroundColor: "#F7F8FC", borderRadius: 20, paddingHorizontal: 12, paddingVertical: 10, fontSize: 16, textAlignVertical: "top" },
-  send: { backgroundColor: "#D6A72C", borderRadius: 20, paddingHorizontal: 17, paddingVertical: 13, marginLeft: 8 }
+    send: {
+    backgroundColor: "#D6A72C",
+    borderRadius: 20,
+    paddingHorizontal: 17,
+    paddingVertical: 13,
+    marginLeft: 8,
+  },
+
+  micButton: {
+    backgroundColor: "#D6A72C",
+    borderRadius: 22,
+    width: 44,
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center",
+    marginLeft: 8,
+  },
+
+  micButtonText: {
+    color: "#073B35",
+    fontSize: 21,
+  },
+
+  recordButton: {
+    backgroundColor: "#073B35",
+    borderRadius: 22,
+    paddingHorizontal: 12,
+    paddingVertical: 13,
+    marginLeft: 8,
+  },
+
+  recordButtonText: {
+    color: "#FFFFFF",
+    fontWeight: "bold",
+    fontSize: 12,
+  },
 });
