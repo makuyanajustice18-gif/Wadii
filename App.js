@@ -610,14 +610,50 @@ export default function App() {
             }}
             ListEmptyComponent={<Text style={styles.empty}>No messages yet. Say hello!</Text>}
           />
-
           {!callToken && (
             <View style={styles.composer}>
-              <TextInput style={styles.composerInput} placeholder="Write a message..." value={messageText} onChangeText={setMessageText} multiline />
-              <TouchableOpacity style={styles.send} onPress={sendMessage} disabled={sending || !messageText.trim()}>
-                <Text style={styles.primaryText}>{sending ? "..." : "Send"}</Text>
+              <TextInput
+                style={styles.composerInput}
+                placeholder="Write a message..."
+                value={messageText}
+                onChangeText={setMessageText}
+                multiline
+              />
+
+              {recording ? (
+                <TouchableOpacity
+                  style={styles.recordButton}
+                  onPress={stopAndSendVoiceNote}
+                  disabled={audioUploading}
+                >
+                  <Text style={styles.recordButtonText}>
+                    {audioUploading
+                      ? "Sending..."
+                      : `● ${Math.floor(recorderState.durationMillis / 1000)}s · Send`}
+                  </Text>
+                </TouchableOpacity>
+              ) : (
+                <TouchableOpacity
+                  style={styles.micButton}
+                  onPress={startVoiceRecording}
+                  disabled={audioUploading}
+                >
+                  <Text style={styles.micButtonText}>🎙</Text>
+                </TouchableOpacity>
+              )}
+
+              <TouchableOpacity
+                style={styles.send}
+                onPress={sendMessage}
+                disabled={sending || !messageText.trim()}
+              >
+                <Text style={styles.primaryText}>
+                  {sending ? "..." : "Send"}
+                </Text>
               </TouchableOpacity>
             </View>
+          )}
+          
           )}
         </KeyboardAvoidingView>
       )}
