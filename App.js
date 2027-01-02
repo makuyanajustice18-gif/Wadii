@@ -654,7 +654,6 @@ export default function App() {
             </View>
           )}
           
-          )}
         </KeyboardAvoidingView>
       )}
     </SafeAreaView>
