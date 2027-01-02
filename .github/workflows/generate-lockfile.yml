@@ -20,7 +20,7 @@ jobs:
           cache: npm
 
       - name: Install Expo-compatible LiveKit packages
-        run: npx expo install livekit-client @livekit/react-native @livekit/react-native-expo-plugin @livekit/react-native-webrtc @config-plugins/react-native-webrtc
+        run: npm install livekit-client @livekit/react-native @livekit/react-native-expo-plugin @livekit/react-native-webrtc @config-plugins/react-native-webrtc@13.0.0
 
       - name: Commit updated dependencies and lockfile
         run: |
