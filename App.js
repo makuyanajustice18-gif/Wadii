@@ -416,7 +416,45 @@ const audioPlayerMessageRef = useRef(null);
   } 
 
  
+async function toggleVoicePlayback(item) {
+  try {
+    if (audioPlayerRef.current && audioPlayerMessageRef.current === item.id) {
+      if (audioPlayerRef.current.playing) {
+        audioPlayerRef.current.pause();
+        setPlayingMessageId(null);
+      } else {
+        audioPlayerRef.current.play();
+        setPlayingMessageId(item.id);
+      }
+      return;
+    }
 
+    if (audioPlayerRef.current) {
+      audioPlayerRef.current.remove();
+      audioPlayerRef.current = null;
+    }
+
+    const { data, error } = await supabase.storage
+      .from("wadii-voice-notes")
+      .createSignedUrl(item.audio_path, 3600);
+
+    if (error) throw error;
+
+    await setAudioModeAsync({
+      playsInSilentMode: true,
+      allowsRecording: false,
+    });
+
+    const player = createAudioPlayer(data.signedUrl);
+    audioPlayerRef.current = player;
+    audioPlayerMessageRef.current = item.id;
+    player.play();
+    setPlayingMessageId(item.id);
+  } catch (error) {
+    setPlayingMessageId(null);
+    Alert.alert("Voice playback failed", error.message);
+  }
+}
   async function logout() {
     await supabase.auth.signOut();
     setCurrentUser(null);
