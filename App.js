@@ -72,6 +72,25 @@ export default function App() {
 
   const [recording, setRecording] = useState(false);
   const [audioUploading, setAudioUploading] = useState(false);
+    useEffect(() => {
+    async function prepareAudio() {
+      const permission = await AudioModule.requestRecordingPermissionsAsync();
+
+      if (!permission.granted) {
+        Alert.alert("Microphone permission", "WADII needs microphone access to record voice messages.");
+        return;
+      }
+
+      await setAudioModeAsync({
+        playsInSilentMode: true,
+        allowsRecording: true,
+      });
+    }
+
+    prepareAudio().catch(error => {
+      Alert.alert("Audio setup failed", error.message);
+    });
+  }, []);
   const [screen, setScreen] = useState("welcome");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
